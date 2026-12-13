@@ -492,7 +492,7 @@ cat > /usr/local/etc/xray/config.json <<EOF
   },
   "inbounds": [
     {
-      "port": 443,
+      "port": 8443,
       "protocol": "vless",
       "tag": "vless_tls",
       "settings": {
@@ -510,7 +510,7 @@ cat > /usr/local/etc/xray/config.json <<EOF
         "security": "reality",
         "realitySettings": {
           "show": false,
-          "dest": "www.microsoft.com:443",
+          "dest": "www.microsoft.com:8443",
           "xver": 0,
           "serverNames": [
             "www.microsoft.com"
@@ -648,7 +648,7 @@ chmod 666 /var/log/xray/*.log  # 允许任何用户写入日志文件
 mkdir -p /etc/systemd/system/xray.service.d
 cat > /etc/systemd/system/xray.service.d/99-user-override.conf <<EOF
 [Service]
-# Override user to root for binding port 443
+# Override user to root for binding port 8443
 User=root
 EOF
 echo "✓ 已配置服务用户为 root"
@@ -658,19 +658,19 @@ echo ""
 echo "[4.5/5] 配置防火墙..."
 if command -v firewall-cmd &>/dev/null && systemctl is-active --quiet firewalld; then
     # firewalld (RHEL/CentOS/Fedora)
-    firewall-cmd --permanent --add-port=443/tcp 2>/dev/null || true
+    firewall-cmd --permanent --add-port=8443/tcp 2>/dev/null || true
     firewall-cmd --reload 2>/dev/null || true
     echo "✓ firewalld 已配置"
 elif command -v ufw &>/dev/null && ufw status | grep -q "active"; then
     # ufw (Ubuntu/Debian)
-    ufw allow 443/tcp 2>/dev/null || true
+    ufw allow 8443/tcp 2>/dev/null || true
     echo "✓ ufw 已配置"
 elif command -v iptables &>/dev/null; then
     # iptables fallback
-    iptables -I INPUT -p tcp --dport 443 -j ACCEPT 2>/dev/null || true
+    iptables -I INPUT -p tcp --dport 8443 -j ACCEPT 2>/dev/null || true
     echo "✓ iptables 已配置"
 else
-    echo "⚠️  未检测到防火墙，请手动开放 443 端口"
+    echo "⚠️  未检测到防火墙，请手动开放 8443 端口"
 fi
 
 # 启动服务
@@ -692,7 +692,7 @@ if systemctl is-active --quiet xray; then
   echo ""
   echo "📋 服务器信息："
   echo "地址: $SERVER_IP"
-  echo "端口: 443"
+  echo "端口: 8443"
   echo ""
   echo "🔑 客户端配置："
   echo "UUID: $UUID"
@@ -702,7 +702,7 @@ if systemctl is-active --quiet xray; then
   echo "Flow: xtls-rprx-vision"
   echo ""
   echo "📱 分享链接："
-  SHARE_LINK="vless://${UUID}@${SERVER_HOST_URL}:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.microsoft.com&fp=chrome&pbk=${PUBLIC_KEY}&sid=${SHORT_ID}&type=tcp&headerType=none#Xray-Reality"
+  SHARE_LINK="vless://${UUID}@${SERVER_HOST_URL}:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.microsoft.com&fp=chrome&pbk=${PUBLIC_KEY}&sid=${SHORT_ID}&type=tcp&headerType=none#Xray-Reality"
   echo "$SHARE_LINK"
   echo ""
   echo "配置信息已保存到: /root/xray-info.txt"
@@ -744,10 +744,10 @@ else
   echo "请检查以下内容："
   echo "1. 查看日志: journalctl -u xray -n 50"
   echo "2. 检查配置: cat /usr/local/etc/xray/config.json"
-  echo "3. 检查端口: ss -tlnp | grep 443"
+  echo "3. 检查端口: ss -tlnp | grep 8443"
   echo ""
   echo "常见问题："
-  echo "- 端口 443 被占用"
+  echo "- 端口 8443 被占用"
   echo "- 配置文件格式错误"
   echo "- SELinux 阻止 (RHEL系): setenforce 0"
   exit 1
