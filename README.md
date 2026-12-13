@@ -64,7 +64,7 @@
 
 ```bash
 # 一键安装 Xray + VLESS + Reality（复制粘贴即可）
-wget https://raw.githubusercontent.com/DanOps-1/Xray-VPN-OneClick/main/scripts/install.sh -O xray-install.sh && sudo bash xray-install.sh
+wget https://raw.githubusercontent.com/ZzzzYyyyO/Xray-VPN-OneClick/main/scripts/install.sh -O xray-install.sh && sudo bash xray-install.sh
 ```
 
 <details>
