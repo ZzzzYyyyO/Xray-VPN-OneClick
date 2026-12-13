@@ -715,7 +715,7 @@ Xray 配置信息
 
 服务器信息:
 - 地址: $SERVER_IP
-- 端口: 443
+- 端口: 8443
 - 协议: VLESS + XTLS-Reality
 
 客户端配置:
